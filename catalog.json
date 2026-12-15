@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "suite_version": "v9.1",
+  "github_org": "bluefalcon2270",
+  "panel": {
+    "id": "panel",
+    "name": "Server Panel",
+    "display_name": "Web Panel",
+    "repo": "bluefalcon-server-panel",
+    "install_dir": "/opt/bluefalcon/panel",
+    "shortcut": "bf-panel",
+    "service": "bluefalcon-panel",
+    "description": "Unified plugin-based Web Panel with Dashboard, Preferences/Logs & + Module Store",
+    "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-panel/main/install.sh"
+  },
+  "modules": [
+    {
+      "id": "essentials",
+      "name": "Server Essentials",
+      "repo": "bluefalcon-server-essentials",
+      "install_dir": "/opt/bluefalcon/essentials",
+      "shortcut": "bf-essentials",
+      "icon": "wrench",
+      "order": 10,
+      "category": "system",
+      "description": "VPS preparation & hardening: updates, Docker, SSH, BBR, Fail2Ban, UFW & swap",
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-essentials/main/install.sh"
+    },
+    {
+      "id": "warp",
+      "name": "Server WARP",
+      "repo": "bluefalcon-server-warp",
+      "install_dir": "/opt/bluefalcon/warp",
+      "shortcut": "bf-warp",
+      "icon": "cloud",
+      "order": 20,
+      "category": "network",
+      "description": "Cloudflare WARP & WARP+ outbound routing with anti-lockout IPv4/IPv6 policy rules",
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-warp/main/install.sh"
+    },
+    {
+      "id": "openvpn",
+      "name": "Server OpenVPN",
+      "repo": "bluefalcon-server-openvpn",
+      "install_dir": "/opt/bluefalcon/openvpn",
+      "shortcut": "bf-ovpn",
+      "icon": "shield",
+      "order": 30,
+      "category": "vpn",
+      "description": "Dedicated dual-stack OpenVPN server with Easy-RSA PKI, traffic tracking & expiry",
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-openvpn/main/install.sh"
+    },
+    {
+      "id": "wireguard",
+      "name": "Server WireGuard",
+      "repo": "bluefalcon-server-wireguard",
+      "install_dir": "/opt/bluefalcon/wireguard",
+      "shortcut": "bf-wg",
+      "icon": "zap",
+      "order": 40,
+      "category": "vpn",
+      "description": "Dedicated dual-stack WireGuard server with instant QR codes, pause/resume & NAT",
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-wireguard/main/install.sh"
+    }
+  ]
+}

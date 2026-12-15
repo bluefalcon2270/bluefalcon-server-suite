@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Installer
-# Version: v9.0
+# Version: v9.1
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -13,7 +13,7 @@ readonly INSTALL_DIR="/opt/bluefalcon/suite"
 readonly LEGACY_DIR="/opt/bluefalcon-server-suite"
 readonly BIN_BF="/usr/local/bin/bf"
 readonly BIN_BFU="/usr/local/bin/bfu"
-readonly FALLBACK_VERSION="v9.0"
+readonly FALLBACK_VERSION="v9.1"
 
 # --- Colors ---
 readonly GREEN='\033[0;32m'

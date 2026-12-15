@@ -5,7 +5,7 @@
 **Modular Thin Hub launcher for the BlueFalcon Linux VPS server ecosystem.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v9.0-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v9.1-007AFF?style=flat-square)
 [![Language](https://img.shields.io/badge/Written%20in-Bash-3776AB?style=flat-square&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
@@ -20,13 +20,16 @@ Each server tool lives in its own isolated repository, install path (`/opt/bluef
 
 <br>
 
-## 🧩 Ecosystem Modules
-| Module | Repository | Install Path | Global Command | Description |
+## 🧩 Ecosystem Components
+| Component | Repository | Install Path | Global Command | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| **Web Panel** | [`bluefalcon-server-panel`](https://github.com/bluefalcon2270/bluefalcon-server-panel) | `/opt/bluefalcon/panel` | `bf-panel` | Unified plugin-based Web Panel with Dashboard, Logs & `+` Module Store |
 | **Server Essentials** | [`bluefalcon-server-essentials`](https://github.com/bluefalcon2270/bluefalcon-server-essentials) | `/opt/bluefalcon/essentials` | `bf-essentials` | VPS prep, updates, Docker, SSH, BBR, Fail2Ban, UFW |
 | **Server WARP** | [`bluefalcon-server-warp`](https://github.com/bluefalcon2270/bluefalcon-server-warp) | `/opt/bluefalcon/warp` | `bf-warp` | Cloudflare WARP / WARP+ routing with anti-lockout rules |
 | **Server OpenVPN** | [`bluefalcon-server-openvpn`](https://github.com/bluefalcon2270/bluefalcon-server-openvpn) | `/opt/bluefalcon/openvpn` | `bf-ovpn` | Dedicated dual-stack OpenVPN server, CLI & Web Panel |
 | **Server WireGuard** | [`bluefalcon-server-wireguard`](https://github.com/bluefalcon2270/bluefalcon-server-wireguard) | `/opt/bluefalcon/wireguard` | `bf-wg` | Dedicated dual-stack WireGuard server, QR & Web Panel |
+
+> All components are registered centrally in [`catalog.json`](catalog.json), which powers both the `bf` CLI Hub and the Web Panel's **`+` Add Module** store.
 
 <br>
 

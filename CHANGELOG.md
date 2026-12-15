@@ -1,5 +1,14 @@
 # Changelog
 
+## [v9.1] - 2026-12-15
+### Added
+- Added central `catalog.json` module registry shared by both the `bf` CLI Hub and the unified Web Panel's `+` Module Store.
+- Added **Option 1: Web Panel** (`bf-panel` / `bluefalcon-server-panel`) to `hub.sh` with live install and systemd active status detection.
+
+### Changed
+- Shifted standalone server modules to Options 2–5 in `hub.sh` and included `bf-panel` in the **Update All Installed Components** flow.
+- Updated `README.md` Ecosystem Table, `VERSION`, and scripts to `v9.1`.
+
 ## [v9.0] - 2026-12-15
 ### Added
 - Created pure-Bash **Thin Hub** launcher (`hub.sh`) with live module status detection, per-module install/launch/update/uninstall actions, graceful pre-check for unpublished scaffolds, and CLI subcommands (`bf status`, `bf update`, `bf version`, `bf help`).

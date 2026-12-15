@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Launcher
-# Version: v9.0
+# Version: v9.1
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -20,7 +20,7 @@ readonly BIN_BFU="/usr/local/bin/bfu"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.0"
+    BF_VERSION="v9.1"
 fi
 readonly BF_VERSION
 
@@ -34,8 +34,10 @@ readonly DIM='\033[2m'
 readonly BOLD='\033[1m'
 readonly NC='\033[0m'
 
-# --- Standalone Module Registry (Rule 9) ---
+# --- Unified Web Panel & Standalone Module Registry (Rule 9) ---
 # Format: "Display Name|repo_slug|install_dir|shortcut|description"
+readonly PANEL_ENTRY="Web Panel|bluefalcon-server-panel|/opt/bluefalcon/panel|bf-panel|Unified plugin-based Web Panel with Dashboard, Logs & + Module Store"
+
 readonly -a MODULES=(
     "Server Essentials|bluefalcon-server-essentials|/opt/bluefalcon/essentials|bf-essentials|VPS prep, updates, Docker, SSH, BBR, Fail2Ban, UFW"
     "Server WARP|bluefalcon-server-warp|/opt/bluefalcon/warp|bf-warp|Cloudflare WARP/WARP+ routing with anti-lockout rules"
@@ -111,10 +113,28 @@ get_module_version() {
 }
 
 print_status_table() {
-    printf "  ${BOLD}%-3s %-18s %-15s %-18s${NC}\n" "#" "Module" "Shortcut" "Status"
-    echo -e "  ${DIM}----------------------------------------------------------${NC}"
+    printf "  ${BOLD}%-3s %-18s %-15s %-24s${NC}\n" "#" "Component" "Shortcut" "Status"
+    echo -e "  ${DIM}--------------------------------------------------------------${NC}"
 
-    local idx=1
+    # Option 1: Unified Web Panel
+    parse_module "${PANEL_ENTRY}"
+    if is_module_installed "${MOD_DIR}" "${MOD_CMD}"; then
+        local pver pstate=""
+        pver="$(get_module_version "${MOD_DIR}")"
+        if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet bluefalcon-panel 2>/dev/null; then
+            pstate=" · Active"
+        fi
+        printf "  ${CYAN}%-3s${NC} ${BOLD}%-18s${NC} ${CYAN}%-15s${NC} ${GREEN}● Installed (%s%s)${NC}\n" \
+            "1." "${MOD_NAME}" "${MOD_CMD}" "${pver}" "${pstate}"
+    else
+        printf "  ${CYAN}%-3s${NC} ${BOLD}%-18s${NC} ${DIM}%-15s${NC} ${YELLOW}○ Not Installed${NC}\n" \
+            "1." "${MOD_NAME}" "${MOD_CMD}"
+    fi
+
+    echo -e "  ${DIM}--------------------------------------------------------------${NC}"
+
+    # Options 2..N: Standalone Server Modules
+    local idx=2
     for entry in "${MODULES[@]}"; do
         parse_module "${entry}"
         if is_module_installed "${MOD_DIR}" "${MOD_CMD}"; then
@@ -316,8 +336,15 @@ manage_module() {
 
 update_all_modules() {
     echo ""
-    echo -e "${BOLD_BLUE}--- Updating All Installed Modules ---${NC}"
+    echo -e "${BOLD_BLUE}--- Updating Web Panel & All Installed Modules ---${NC}"
     local count=0
+
+    parse_module "${PANEL_ENTRY}"
+    if is_module_installed "${MOD_DIR}" "${MOD_CMD}"; then
+        ((count++))
+        install_or_update_module "${MOD_NAME}" "${MOD_REPO}" "${MOD_DIR}" "Updating" || true
+    fi
+
     for entry in "${MODULES[@]}"; do
         parse_module "${entry}"
         if is_module_installed "${MOD_DIR}" "${MOD_CMD}"; then
@@ -327,9 +354,9 @@ update_all_modules() {
     done
 
     if (( count == 0 )); then
-        echo -e "${YELLOW}[i] No standalone modules are currently installed.${NC}"
+        echo -e "${YELLOW}[i] No Web Panel or standalone modules are currently installed.${NC}"
     else
-        echo -e "\n${GREEN}[✔] Finished checking ${count} installed module(s).${NC}"
+        echo -e "\n${GREEN}[✔] Finished checking ${count} installed component(s).${NC}"
     fi
     pause_prompt
 }
@@ -406,10 +433,10 @@ show_main_menu() {
     echo ""
     print_status_table
     echo ""
-    echo -e "  ${DIM}----------------------------------------------------------${NC}"
-    echo -e "  ${CYAN}5.${NC} Update All Installed Modules"
-    echo -e "  ${CYAN}6.${NC} Update Server Suite Hub"
-    echo -e "  ${CYAN}7.${NC} Uninstall Server Suite Hub"
+    echo -e "  ${DIM}--------------------------------------------------------------${NC}"
+    echo -e "  ${CYAN}6.${NC} Update All Installed Components"
+    echo -e "  ${CYAN}7.${NC} Update Server Suite Hub"
+    echo -e "  ${CYAN}8.${NC} Uninstall Server Suite Hub"
     echo -e "  ${CYAN}0.${NC} Exit"
     echo ""
 }
@@ -465,16 +492,17 @@ main() {
     while true; do
         show_main_menu
         local choice=""
-        read_tty "Select option [0-7]: " choice
+        read_tty "Select option [0-8]: " choice
 
         case "${choice}" in
-            1) manage_module "${MODULES[0]}" ;;
-            2) manage_module "${MODULES[1]}" ;;
-            3) manage_module "${MODULES[2]}" ;;
-            4) manage_module "${MODULES[3]}" ;;
-            5) update_all_modules ;;
-            6) update_hub "interactive" ;;
-            7) uninstall_hub ;;
+            1) manage_module "${PANEL_ENTRY}" ;;
+            2) manage_module "${MODULES[0]}" ;;
+            3) manage_module "${MODULES[1]}" ;;
+            4) manage_module "${MODULES[2]}" ;;
+            5) manage_module "${MODULES[3]}" ;;
+            6) update_all_modules ;;
+            7) update_hub "interactive" ;;
+            8) uninstall_hub ;;
             0)
                 echo -e "\n${GREEN}[✔]${NC} Exiting BlueFalcon Server Suite Hub.\n"
                 exit 0

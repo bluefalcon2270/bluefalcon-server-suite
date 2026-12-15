@@ -1,6 +1,11 @@
-VERSION="8.4"
+VERSION="8.5"
 
 # Changelog
+
+## [v8.5] - 2026-12-15
+### Changed
+- Renamed project from **BlueFalcon Ultimate Toolkit** to **BlueFalcon Server Suite** (`bluefalcon-server-suite`) to serve as the flagship Linux server suite hub.
+- Updated repository URLs, installation paths (`/opt/bluefalcon-server-suite`), CLI/Web branding, and README version badge.
 
 ## [v8.4] - 2026-08-23
 ### Added

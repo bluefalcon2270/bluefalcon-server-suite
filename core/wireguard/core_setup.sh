@@ -60,6 +60,6 @@ systemctl enable wg-quick@wg0 > /dev/null 2>&1
 systemctl restart wg-quick@wg0 > /dev/null 2>&1
 
 # Update SQLite Database to mark as installed
-sqlite3 /opt/bluefalcon-ultimate-toolkit/data/panel.db "UPDATE settings SET is_installed=1, port=${PORT}, dns='${DNS1}', dns2='${DNS2}' WHERE server_name='wireguard';"
+sqlite3 /opt/bluefalcon-server-suite/data/panel.db "UPDATE settings SET is_installed=1, port=${PORT}, dns='${DNS1}', dns2='${DNS2}' WHERE server_name='wireguard';"
 
 echo "[ ✔ ] WireGuard successfully installed on port ${PORT}!"

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# BlueFalcon Ultimate Toolkit (God Script)
-# Version: v8.4
+# BlueFalcon Server Suite
+# Version: v8.5
 # Architecture: Optimized for Debian & Ubuntu (Bash/Python/SQLite Stack)
 # ==============================================================================
 
@@ -30,7 +30,7 @@ source "${SCRIPT_DIR}/cli/logs_manager.sh"
 show_main_menu() {
     clear
     echo -e "${BOLD_BLUE}=====================================================${NC}"
-    echo -e "${BOLD_BLUE}       🧰 BlueFalcon Ultimate Toolkit (${BF_VERSION}) 🧰       ${NC}"
+    echo -e "${BOLD_BLUE}          🧰 BlueFalcon Server Suite (${BF_VERSION}) 🧰          ${NC}"
     echo -e "${BOLD_BLUE}=====================================================${NC}"
     echo ""
     echo "1. Web Panel"

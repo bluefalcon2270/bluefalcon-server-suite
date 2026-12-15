@@ -1,5 +1,5 @@
 #!/bin/bash
-APP_DIR="/opt/bluefalcon-ultimate-toolkit"
+APP_DIR="/opt/bluefalcon-server-suite"
 echo "[INFO] Commencing OpenVPN Core Installation..."
 sleep 1
 if ! command -v openvpn >/dev/null 2>&1; then
@@ -46,7 +46,7 @@ echo " - Live DB verification logic attached [OK]"
 echo "[INFO] Engineering Data Persistence Hook..."
 cat > /etc/openvpn/server/disconnect.sh << 'EOF_D'
 #!/bin/bash
-/usr/bin/sqlite3 -cmd ".timeout 5000" /opt/bluefalcon-ultimate-toolkit/data/panel.db "UPDATE users SET rx = rx + ${bytes_received:-0}, tx = tx + ${bytes_sent:-0} WHERE system_name = '${common_name}';"
+/usr/bin/sqlite3 -cmd ".timeout 5000" /opt/bluefalcon-server-suite/data/panel.db "UPDATE users SET rx = rx + ${bytes_received:-0}, tx = tx + ${bytes_sent:-0} WHERE system_name = '${common_name}';"
 EOF_D
 chmod +x /etc/openvpn/server/disconnect.sh
 echo " - Disconnect database injector deployed [OK]"

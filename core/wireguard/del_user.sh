@@ -9,7 +9,7 @@ CLIENT_NAME=$1
 
 WG_DIR="/etc/wireguard"
 CLIENT_DIR="${WG_DIR}/clients"
-DB_FILE="/opt/bluefalcon-ultimate-toolkit/data/panel.db"
+DB_FILE="/opt/bluefalcon-server-suite/data/panel.db"
 
 # Fetch pub key from DB
 CLIENT_PUB=$(sqlite3 "$DB_FILE" "SELECT pub_key FROM wg_users WHERE system_name='${CLIENT_NAME}';")

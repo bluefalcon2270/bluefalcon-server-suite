@@ -3,7 +3,7 @@
 # --- MODULE 2: Web Panel Management ---
 # ==============================================================================
 
-APP_DIR="/opt/bluefalcon-ultimate-toolkit/panel"
+APP_DIR="/opt/bluefalcon-server-suite/panel"
 
 install_panel() {
     clear

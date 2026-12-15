@@ -3,7 +3,7 @@
 # --- MODULE 5: Backup & Restore Manager ---
 # ==============================================================================
 
-APP_DIR="/opt/bluefalcon-ultimate-toolkit"
+APP_DIR="/opt/bluefalcon-server-suite"
 BACKUP_DIR="/var/backups/bluefalcon"
 
 mkdir -p "$BACKUP_DIR"

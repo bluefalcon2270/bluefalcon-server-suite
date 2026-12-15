@@ -1,10 +1,10 @@
-# /opt/bluefalcon-ultimate-toolkit/panel/app.py
+# /opt/bluefalcon-server-suite/panel/app.py
 from flask import Flask, render_template, request, redirect, url_for, session, send_file, Response, jsonify
 import sqlite3, os, time, subprocess, re, psutil, threading
 
 app = Flask(__name__)
 app.secret_key = 'BlueFalcon_Enterprise_Secret_Key_2026'
-APP_DIR = '/opt/bluefalcon-ultimate-toolkit'
+APP_DIR = '/opt/bluefalcon-server-suite'
 DB_PATH = f'{APP_DIR}/data/panel.db'
 LOG_PATH = '/var/log/openvpn/status.log'
 

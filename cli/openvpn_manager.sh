@@ -3,7 +3,7 @@
 # --- MODULE 3: OpenVPN Core Management ---
 # ==============================================================================
 
-APP_DIR="/opt/bluefalcon-ultimate-toolkit/panel"
+APP_DIR="/opt/bluefalcon-server-suite/panel"
 DB_PATH="${APP_DIR}/data/panel.db"
 
 update_users_db_file() {

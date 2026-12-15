@@ -5,7 +5,7 @@
 # --- Constants & Configuration ---
 UI_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export BF_VERSION="v$(head -n 1 "${UI_DIR}/../CHANGELOG.md" | grep -oP '(?<=").*?(?=")')"
-APP_DIR="/opt/bluefalcon-ultimate-toolkit"
+APP_DIR="/opt/bluefalcon-server-suite"
 readonly LOG_FILE="/var/log/bluefalcon_toolkit.log"
 readonly WARP_LOG="/var/log/bluefalcon_warp.log"
 readonly SSH_CONFIG="/etc/ssh/sshd_config"

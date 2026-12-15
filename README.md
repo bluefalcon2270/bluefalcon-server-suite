@@ -5,7 +5,7 @@
 **Modular Thin Hub launcher for the BlueFalcon Linux VPS server ecosystem.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v9.1-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v9.2-007AFF?style=flat-square)
 [![Language](https://img.shields.io/badge/Written%20in-Bash-3776AB?style=flat-square&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 

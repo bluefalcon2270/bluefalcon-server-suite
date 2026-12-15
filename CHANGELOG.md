@@ -1,5 +1,11 @@
 # Changelog
 
+## [v9.2] - 2026-12-15
+### Changed
+- Redesigned `install.sh` with a clean intro card (`Install BlueFalcon Server Suite (vX.Y)? [Y/n]`), automatic GitHub version comparison on re-runs (skips update screen and opens the main menu immediately when already on the latest version), and automatic menu launch right after install with no second launch prompt.
+- Redesigned `hub.sh` (`bf`) to the unified 50-character minimal frame with `[Installed]` / `[x]` badges, direct delegation to standalone repos for options `1–5` (zero redundant wrapper sub-menus), and a focused **Suite Settings** sub-menu.
+- Added flexible **Update Components** menu inside **Suite Settings** supporting single (`1`), multi-select (`1,2,3,5`), or all (`A`) updates.
+
 ## [v9.1] - 2026-12-15
 ### Added
 - Added central `catalog.json` module registry shared by both the `bf` CLI Hub and the unified Web Panel's `+` Module Store.

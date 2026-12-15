@@ -1,5 +1,9 @@
 # Changelog
 
+## [v9.3] - 2026-12-15
+### Added
+- Added **2. Report a Bug (Diagnostics)** inside **6. Suite Settings** (`hub.sh`) generating a privacy-sanitized diagnostic bundle (`/tmp/bluefalcon-diagnostics.txt`) with OS, kernel, installed module versions, service statuses, and sanitized logs plus a direct GitHub Issues link.
+
 ## [v9.2] - 2026-12-15
 ### Changed
 - Redesigned `install.sh` with a clean intro card (`Install BlueFalcon Server Suite (vX.Y)? [Y/n]`), automatic GitHub version comparison on re-runs (skips update screen and opens the main menu immediately when already on the latest version), and automatic menu launch right after install with no second launch prompt.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Launcher (bf)
-# Version: v9.2
+# Version: v9.3
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -18,7 +18,7 @@ readonly BIN_BFU="/usr/local/bin/bfu"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.2"
+    BF_VERSION="v9.3"
 fi
 readonly BF_VERSION
 
@@ -306,6 +306,69 @@ menu_uninstall_suite() {
     esac
 }
 
+menu_report_bug() {
+    clear
+    local out_file="/tmp/bluefalcon-diagnostics.txt"
+    local os_pretty="Unknown"
+    if [[ -f /etc/os-release ]]; then
+        os_pretty="$(. /etc/os-release && echo "${PRETTY_NAME:-${ID} ${VERSION_ID}}")"
+        if [[ -f /etc/debian_version ]]; then
+            local dv
+            dv="$(tr -d '[:space:]' < /etc/debian_version)"
+            [[ "${os_pretty}" == *Debian* && "${dv}" =~ ^[0-9] ]] && os_pretty="Debian ${dv}"
+        fi
+    fi
+
+    {
+        echo "### System & BlueFalcon Diagnostics"
+        echo "- OS / Distro  : ${os_pretty}"
+        echo "- Kernel / Arch: $(uname -sr) ($(uname -m))"
+        echo "- Suite Version: ${BF_VERSION}"
+        echo ""
+        echo "### Installed Modules"
+        for entry in "${COMPONENTS[@]}"; do
+            parse_component "${entry}"
+            if is_installed "${COMP_DIR}" "${COMP_CMD}"; then
+                echo "- ${COMP_NAME}: $(get_version "${COMP_DIR}")"
+            else
+                echo "- ${COMP_NAME}: not installed"
+            fi
+        done
+        echo ""
+        echo "### Service Status"
+        if command -v systemctl >/dev/null 2>&1; then
+            local svc st
+            for svc in bluefalcon-panel openvpn-server@server wg-quick@wg0 wg-quick@wgcf fail2ban; do
+                st="$(systemctl is-active "${svc}" 2>/dev/null || echo 'inactive')"
+                echo "- ${svc}: ${st}"
+            done
+        fi
+        if command -v ufw >/dev/null 2>&1; then
+            echo "- ufw: $(ufw status 2>/dev/null | head -n 1)"
+        fi
+        if command -v journalctl >/dev/null 2>&1; then
+            echo ""
+            echo "### Recent Panel Logs (Sanitized)"
+            echo '```text'
+            journalctl -u bluefalcon-panel -n 15 --no-pager 2>/dev/null \
+                | sed -E 's/(password|passwd|license_key|privatekey|secret|token)[[:space:]]*[:=][[:space:]]*[^[:space:]]+/\1=***/Ig' || true
+            echo '```'
+        fi
+    } > "${out_file}"
+
+    echo -e "${BOLD_BLUE}==================================================${NC}"
+    echo -e "${BOLD_BLUE}            Report a Bug (Diagnostics)            ${NC}"
+    echo -e "${BOLD_BLUE}==================================================${NC}"
+    echo ""
+    cat "${out_file}"
+    echo ""
+    echo -e "--------------------------------------------------"
+    echo -e "  Saved to   : ${CYAN}${out_file}${NC}"
+    echo -e "  Report URL : ${CYAN}https://github.com/${GITHUB_ORG}/bluefalcon-server-suite/issues/new?labels=bug${NC}"
+    echo -e "  ${DIM}Copy the summary above and paste it into a new GitHub Issue.${NC}"
+    pause_prompt
+}
+
 menu_suite_settings() {
     while true; do
         clear
@@ -314,15 +377,17 @@ menu_suite_settings() {
         echo -e "${BOLD_BLUE}==================================================${NC}"
         echo ""
         echo -e "  ${CYAN}1.${NC} Update Components"
-        echo -e "  ${CYAN}2.${NC} Uninstall Server Suite"
+        echo -e "  ${CYAN}2.${NC} Report a Bug (Diagnostics)"
+        echo -e "  ${CYAN}3.${NC} Uninstall Server Suite"
         echo -e "  ${CYAN}0.${NC} Back"
         echo ""
 
         local choice=""
-        read_tty "Select option [0-2]: " choice
+        read_tty "Select option [0-3]: " choice
         case "${choice}" in
             1) menu_update_components ;;
-            2) menu_uninstall_suite ;;
+            2) menu_report_bug ;;
+            3) menu_uninstall_suite ;;
             0|"") return 0 ;;
             *) echo -e "\n${RED}[✖] Invalid option.${NC}"; sleep 1 ;;
         esac

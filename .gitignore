@@ -1,23 +1,12 @@
-# Python & Flask
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-
-# Panel Database
-data/panel.db
-
-# Logs
+# Logs & Temporary Files
 *.log
+*.tmp
 
 # OS specific
 .DS_Store
 Thumbs.db
 
-# IDEs
+# IDEs & Local Environments
 .vscode/
 .idea/
+.venv/

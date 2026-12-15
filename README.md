@@ -2,70 +2,75 @@
 
 # 🦅 BlueFalcon Server Suite
 
-**The ultimate all-in-one Linux networking stack designed to turn any standard VPS into a high-performance routing powerhouse.**
+**Modular Thin Hub launcher for the BlueFalcon Linux VPS server ecosystem.**
 
-![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v8.5-007AFF?style=flat-square)
-[![Language](https://img.shields.io/badge/Written%20in-Bash%2FPython-3776AB?style=for-the-badge&logo=gnu-bash&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Version](https://img.shields.io/badge/Version-v9.0-007AFF?style=flat-square)
+[![Language](https://img.shields.io/badge/Written%20in-Bash-3776AB?style=flat-square&logo=gnu-bash&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 </div>
 
 <br>
 
 ## 📖 About
-Deploy OpenVPN, WireGuard, Cloudflare WARP, and dynamic firewall rules with a single command. The toolkit comes complete with a gorgeous web-based management dashboard, allowing you to instantly configure your entire networking stack without manually editing configs.
+**BlueFalcon Server Suite** is a lightweight, zero-dependency Bash **Thin Hub** that installs, launches, updates, and manages standalone `bluefalcon-server-*` tools on Debian & Ubuntu VPS servers.
+
+Each server tool lives in its own isolated repository, install path (`/opt/bluefalcon/<tool>`), and database — ensuring zero cross-module breakage while keeping a single unified entry point (`bf`).
 
 <br>
 
-## 📸 Screenshots
-
-![Main Interface](screenshot_main.png)
-
-<details>
-<summary><b>Click to expand more screenshots</b></summary>
-<br>
-
-![Screenshot 1](screenshot_dashboard.png)
-<br>
-
-![Screenshot 2](screenshot_users.png)
-<br>
-
-![Screenshot 3](screenshot_settings.png)
-<br>
-
-![Screenshot 4](screenshot_logs.png)
-<br>
-
-![Screenshot 5](screenshot_terminal.png)
-
-</details>
+## 🧩 Ecosystem Modules
+| Module | Repository | Install Path | Global Command | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **Server Essentials** | [`bluefalcon-server-essentials`](https://github.com/bluefalcon2270/bluefalcon-server-essentials) | `/opt/bluefalcon/essentials` | `bf-essentials` | VPS prep, updates, Docker, SSH, BBR, Fail2Ban, UFW |
+| **Server WARP** | [`bluefalcon-server-warp`](https://github.com/bluefalcon2270/bluefalcon-server-warp) | `/opt/bluefalcon/warp` | `bf-warp` | Cloudflare WARP / WARP+ routing with anti-lockout rules |
+| **Server OpenVPN** | [`bluefalcon-server-openvpn`](https://github.com/bluefalcon2270/bluefalcon-server-openvpn) | `/opt/bluefalcon/openvpn` | `bf-ovpn` | Dedicated dual-stack OpenVPN server, CLI & Web Panel |
+| **Server WireGuard** | [`bluefalcon-server-wireguard`](https://github.com/bluefalcon2270/bluefalcon-server-wireguard) | `/opt/bluefalcon/wireguard` | `bf-wg` | Dedicated dual-stack WireGuard server, QR & Web Panel |
 
 <br>
 
-## 🚀 How to Use
-1. **Connect:** SSH into your freshly installed Debian/Ubuntu VPS.
-2. **Run the Installer:** Paste the following command:
+## 🚀 Quick Install
+1. **Connect:** SSH into your Debian/Ubuntu VPS as `root` (or with `sudo`).
+2. **Run the Installer:**
    ```bash
    bash <(curl -Ls https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-suite/main/install.sh)
    ```
-3. **Enjoy:** Follow the on-screen prompts to set up your web panel credentials.
+3. **Launch Anytime:**
+   ```bash
+   bf
+   ```
+   *(Legacy alias `bfu` is also symlinked for backward compatibility.)*
+
+### CLI Commands
+```bash
+bf            # Open the interactive Thin Hub menu
+bf status     # Show installation status of all standalone modules
+bf update     # Update the Server Suite Hub
+bf version    # Print installed Hub version
+bf help       # Display usage help
+```
 
 <br>
 
 ## ✨ Features
-- **All-In-One Deployment:** Installs Web Panel, NGINX, SQLite, OpenVPN, WireGuard, and WARP seamlessly.
-- **Web Dashboard:** Manage users, monitor live traffic, and generate client configurations through a beautiful UI.
-- **Automated Routing:** Automatically configures iptables for NAT routing and port forwarding.
+- **Zero-Bloat Thin Hub:** Pure Bash launcher installed cleanly under `/opt/bluefalcon/suite` with no Python, database, or web-server overhead in the hub itself.
+- **Live Module Status:** Automatically detects installed standalone modules, versions, and global `bf-*` shortcuts.
+- **Safe TTY & Re-Run Handling:** Live TTY execution for all installers, automatic terminal state restoration (`stty sane` / `tput cnorm`), and clean re-run updates.
+- **Isolated Modules:** Uninstalling the Hub leaves all standalone modules under `/opt/bluefalcon/<tool>` intact.
 
 <br>
 
 ## 💻 Supported Systems
 | Operating System | Compatibility |
 | :--- | :---: |
-| **Ubuntu 20.04 / 22.04** | ✅ |
-| **Debian 11 / 12** | ✅ |
+| **Ubuntu 22.04 / 24.04 LTS** | ✅ |
+| **Debian 11 / 12 / 13** | ✅ |
+
+<br>
+
+## 📦 Legacy v8.5 Monolith
+Looking for the pre-modularization monolithic toolkit (v8.5)? It is preserved intact on the `legacy-v8.5` branch and `v8.5-monolith` Git tag.
 
 <br>
 

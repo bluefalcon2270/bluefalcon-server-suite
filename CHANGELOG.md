@@ -1,6 +1,19 @@
-VERSION="8.5"
-
 # Changelog
+
+## [v9.0] - 2026-12-15
+### Added
+- Created pure-Bash **Thin Hub** launcher (`hub.sh`) with live module status detection, per-module install/launch/update/uninstall actions, graceful pre-check for unpublished scaffolds, and CLI subcommands (`bf status`, `bf update`, `bf version`, `bf help`).
+- Added plain-text `VERSION` file (`v9.0`) aligned with all standalone `bluefalcon-server-*` repositories.
+- Preserved the complete v8.5 monolithic codebase on the `legacy-v8.5` branch and `v8.5-monolith` Git tag.
+
+### Changed
+- Rewrote `install.sh` to install cleanly under `/opt/bluefalcon/suite`, detect re-runs cleanly, enforce live TTY execution and `stty sane` / `tput cnorm` traps, and register global shortcut `bf` (with backward-compatible `bfu` alias).
+- Converted `setup.sh` into a minimal compatibility shim forwarding directly to `hub.sh`.
+- Updated `README.md` with the Thin Hub architecture, standalone module ecosystem table, CLI usage, and `v9.0` version badge.
+- Updated `.agents/AGENTS.md` to point to `d:\Dev\Github\00- BlueFalcon Project Rules\AGENTS.md`.
+
+### Removed
+- Removed monolithic `cli/`, `core/`, `panel/` directories and legacy panel screenshots from `main` in favor of standalone `bluefalcon-server-*` repositories.
 
 ## [v8.5] - 2026-12-15
 ### Changed

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Installer
-# Version: v9.3
+# Version: v9.4
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -13,7 +13,7 @@ readonly SUITE_VERSION_URL="https://raw.githubusercontent.com/bluefalcon2270/blu
 readonly INSTALL_DIR="/opt/bluefalcon/suite"
 readonly BIN_BF="/usr/local/bin/bf"
 readonly BIN_BFU="/usr/local/bin/bfu"
-readonly FALLBACK_VERSION="v9.3"
+readonly FALLBACK_VERSION="v9.4"
 
 # --- Colors ---
 readonly GREEN='\033[0;32m'
@@ -183,7 +183,7 @@ main() {
         echo -e "${BOLD_BLUE}==================================================${NC}"
         echo ""
         echo -e "  Modular Linux VPS Hub (Panel, Essentials,"
-        echo -e "  WARP, OpenVPN, WireGuard)"
+        echo -e "  WARP, OpenVPN, WireGuard, Xray)"
         echo -e "  Command : ${CYAN}bf${NC}"
         echo -e "  Path    : ${INSTALL_DIR}"
         echo ""

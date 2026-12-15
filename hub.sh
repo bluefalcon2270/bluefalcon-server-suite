@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Launcher (bf)
-# Version: v9.3
+# Version: v9.4
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -18,7 +18,7 @@ readonly BIN_BFU="/usr/local/bin/bfu"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.3"
+    BF_VERSION="v9.4"
 fi
 readonly BF_VERSION
 
@@ -40,6 +40,7 @@ readonly -a COMPONENTS=(
     "Server WARP|bluefalcon-server-warp|/opt/bluefalcon/warp|bf-warp"
     "Server OpenVPN|bluefalcon-server-openvpn|/opt/bluefalcon/openvpn|bf-ovpn"
     "Server WireGuard|bluefalcon-server-wireguard|/opt/bluefalcon/wireguard|bf-wg"
+    "Server Xray|bluefalcon-server-xray|/opt/bluefalcon/xray|bf-xray"
 )
 
 # --- TTY Safety Trap (Rule 11) ---
@@ -256,6 +257,7 @@ menu_update_components() {
                     4) any_valid=1; update_single_component "${COMPONENTS[2]}" ;;
                     5) any_valid=1; update_single_component "${COMPONENTS[3]}" ;;
                     6) any_valid=1; update_single_component "${COMPONENTS[4]}" ;;
+                    7) any_valid=1; update_single_component "${COMPONENTS[5]}" ;;
                     *)
                         echo -e "  ${YELLOW}[!] Ignored invalid selection: '${item}'${NC}"
                         ;;
@@ -338,7 +340,7 @@ menu_report_bug() {
         echo "### Service Status"
         if command -v systemctl >/dev/null 2>&1; then
             local svc st
-            for svc in bluefalcon-panel openvpn-server@server wg-quick@wg0 wg-quick@wgcf fail2ban; do
+            for svc in bluefalcon-panel openvpn-server@server wg-quick@wg0 wg-quick@wgcf x-ui fail2ban; do
                 st="$(systemctl is-active "${svc}" 2>/dev/null || echo 'inactive')"
                 echo "- ${svc}: ${st}"
             done
@@ -415,7 +417,7 @@ show_main_menu() {
     echo -e "${BOLD_BLUE}==================================================${NC}"
     echo ""
     print_status_lines
-    echo -e "  ${CYAN}6.${NC} Suite Settings"
+    echo -e "  ${CYAN}7.${NC} Suite Settings"
     echo -e "  ${CYAN}0.${NC} Exit"
     echo ""
 }
@@ -472,7 +474,7 @@ main() {
     while true; do
         show_main_menu
         local choice=""
-        read_tty "Select option [0-6]: " choice
+        read_tty "Select option [0-7]: " choice
 
         case "${choice}" in
             1) open_or_install_component "${COMPONENTS[0]}" ;;
@@ -480,7 +482,8 @@ main() {
             3) open_or_install_component "${COMPONENTS[2]}" ;;
             4) open_or_install_component "${COMPONENTS[3]}" ;;
             5) open_or_install_component "${COMPONENTS[4]}" ;;
-            6) menu_suite_settings ;;
+            6) open_or_install_component "${COMPONENTS[5]}" ;;
+            7) menu_suite_settings ;;
             0)
                 echo -e "\nBye! Run '${CYAN}bf${NC}' anytime.\n"
                 exit 0

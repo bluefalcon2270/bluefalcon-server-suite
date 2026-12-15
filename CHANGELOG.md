@@ -1,5 +1,10 @@
 # Changelog
 
+## [v9.4] - 2026-12-15
+### Added
+- Registered **Server Xray** (`bluefalcon-server-xray`, `/opt/bluefalcon/xray`, `bf-xray`) in `catalog.json` and `hub.sh` (`bf` Option 6), shifting **Suite Settings** to Option 7.
+- Included `x-ui` service status in **Report a Bug (Diagnostics)** (`hub.sh`).
+
 ## [v9.3] - 2026-12-15
 ### Added
 - Added **2. Report a Bug (Diagnostics)** inside **6. Suite Settings** (`hub.sh`) generating a privacy-sanitized diagnostic bundle (`/tmp/bluefalcon-diagnostics.txt`) with OS, kernel, installed module versions, service statuses, and sanitized logs plus a direct GitHub Issues link.

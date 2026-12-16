@@ -1,5 +1,10 @@
 # Changelog
 
+## [v9.5] - 2026-12-16
+### Added
+- Registered **Server AmneziaWG** (`bluefalcon-server-amneziawg`, `/opt/bluefalcon/amneziawg`, `bf-awg`) in `catalog.json` and `hub.sh` (`bf` Option 6; Xray Option 7; Suite Settings Option 8).
+- Included `bluefalcon-amneziawg` service status in **Report a Bug (Diagnostics)** (`hub.sh`).
+
 ## [v9.4] - 2026-12-15
 ### Added
 - Registered **Server Xray** (`bluefalcon-server-xray`, `/opt/bluefalcon/xray`, `bf-xray`) in `catalog.json` and `hub.sh` (`bf` Option 6), shifting **Suite Settings** to Option 7.

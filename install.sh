@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Installer
-# Version: v9.5
+# Version: v9.6
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -13,7 +13,7 @@ readonly SUITE_VERSION_URL="https://raw.githubusercontent.com/bluefalcon2270/blu
 readonly INSTALL_DIR="/opt/bluefalcon/suite"
 readonly BIN_BF="/usr/local/bin/bf"
 readonly BIN_BFU="/usr/local/bin/bfu"
-readonly FALLBACK_VERSION="v9.5"
+readonly FALLBACK_VERSION="v9.6"
 
 # --- Colors ---
 readonly GREEN='\033[0;32m'
@@ -176,26 +176,16 @@ main() {
                 ;;
         esac
     else
-        # Case 1A: Fresh install
+        # Case 1A: Fresh install — install immediately without confirmation prompt
         clear
         echo -e "${BOLD_BLUE}==================================================${NC}"
         echo -e "${BOLD_BLUE}       🦅 BlueFalcon Server Suite (${latest_ver})${NC}"
         echo -e "${BOLD_BLUE}==================================================${NC}"
         echo ""
-        echo -e "  Modular Linux VPS Hub (Panel, Essentials,"
-        echo -e "  WARP, OpenVPN, WireGuard, Xray)"
+        echo -e "  Modular Linux VPS Hub (Panel, Essentials, WARP,"
+        echo -e "  OpenVPN, WireGuard, AmneziaWG, Xray)"
         echo -e "  Command : ${CYAN}bf${NC}"
         echo -e "  Path    : ${INSTALL_DIR}"
-        echo ""
-
-        local ans=""
-        read_tty "Install BlueFalcon Server Suite (${latest_ver})? [Y/n]: " ans
-        case "${ans:-Y}" in
-            [Nn]*)
-                echo -e "\nCancelled."
-                exit 0
-                ;;
-        esac
     fi
 
     echo ""

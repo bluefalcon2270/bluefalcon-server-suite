@@ -1,5 +1,9 @@
 # Changelog
 
+## [v9.6] - 2026-12-17
+### Changed
+- **Instant First-Run Install (`install.sh`):** Removed the `[Y/n]` confirmation prompt on fresh installations so running the installer immediately deploys `/opt/bluefalcon/suite`, configures `bf`, and launches the Main Menu automatically (while preserving the update prompt when a newer GitHub version is available on re-runs).
+
 ## [v9.5] - 2026-12-16
 ### Added
 - Registered **Server AmneziaWG** (`bluefalcon-server-amneziawg`, `/opt/bluefalcon/amneziawg`, `bf-awg`) in `catalog.json` and `hub.sh` (`bf` Option 6; Xray Option 7; Suite Settings Option 8).

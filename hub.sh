@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Launcher (bf)
-# Version: v9.6
+# Version: v9.7
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -18,7 +18,7 @@ readonly BIN_BFU="/usr/local/bin/bfu"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.6"
+    BF_VERSION="v9.7"
 fi
 readonly BF_VERSION
 
@@ -37,11 +37,11 @@ readonly NC='\033[0m'
 readonly -a COMPONENTS=(
     "Web Panel|bluefalcon-server-panel|/opt/bluefalcon/panel|bf-panel"
     "Server Essentials|bluefalcon-server-essentials|/opt/bluefalcon/essentials|bf-essentials"
-    "Server WARP|bluefalcon-server-warp|/opt/bluefalcon/warp|bf-warp"
-    "Server OpenVPN|bluefalcon-server-openvpn|/opt/bluefalcon/openvpn|bf-ovpn"
-    "Server WireGuard|bluefalcon-server-wireguard|/opt/bluefalcon/wireguard|bf-wg"
-    "Server AmneziaWG|bluefalcon-server-amneziawg|/opt/bluefalcon/amneziawg|bf-awg"
-    "Server Xray|bluefalcon-server-xray|/opt/bluefalcon/xray|bf-xray"
+    "WARP Server|bluefalcon-warp-server|/opt/bluefalcon/warp|bf-warp"
+    "OpenVPN Server|bluefalcon-openvpn-server|/opt/bluefalcon/openvpn|bf-ovpn"
+    "WireGuard Server|bluefalcon-wireguard-server|/opt/bluefalcon/wireguard|bf-wg"
+    "AmneziaWG Server|bluefalcon-amneziawg-server|/opt/bluefalcon/amneziawg|bf-awg"
+    "Xray Server|bluefalcon-xray-server|/opt/bluefalcon/xray|bf-xray"
 )
 
 # --- TTY Safety Trap (Rule 11) ---

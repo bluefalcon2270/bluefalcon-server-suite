@@ -1,17 +1,21 @@
 # Changelog
 
+## [v9.7] - 2026-12-17
+### Changed
+- **Renamed Tools & Updated Central Catalog (`catalog.json`, `hub.sh`, `README.md`):** Renamed standalone tool display names and repository URLs to `BlueFalcon WARP Server`, `BlueFalcon OpenVPN Server`, `BlueFalcon WireGuard Server`, `BlueFalcon AmneziaWG Server`, and `BlueFalcon Xray Server`, with plain-English descriptions and **Devices / Speed / Latency / Anti-Block** spec badges.
+
 ## [v9.6] - 2026-12-17
 ### Changed
 - **Instant First-Run Install (`install.sh`):** Removed the `[Y/n]` confirmation prompt on fresh installations so running the installer immediately deploys `/opt/bluefalcon/suite`, configures `bf`, and launches the Main Menu automatically (while preserving the update prompt when a newer GitHub version is available on re-runs).
 
 ## [v9.5] - 2026-12-16
 ### Added
-- Registered **Server AmneziaWG** (`bluefalcon-server-amneziawg`, `/opt/bluefalcon/amneziawg`, `bf-awg`) in `catalog.json` and `hub.sh` (`bf` Option 6; Xray Option 7; Suite Settings Option 8).
+- Registered **Server AmneziaWG** (`bluefalcon-amneziawg-server`, `/opt/bluefalcon/amneziawg`, `bf-awg`) in `catalog.json` and `hub.sh` (`bf` Option 6; Xray Option 7; Suite Settings Option 8).
 - Included `bluefalcon-amneziawg` service status in **Report a Bug (Diagnostics)** (`hub.sh`).
 
 ## [v9.4] - 2026-12-15
 ### Added
-- Registered **Server Xray** (`bluefalcon-server-xray`, `/opt/bluefalcon/xray`, `bf-xray`) in `catalog.json` and `hub.sh` (`bf` Option 6), shifting **Suite Settings** to Option 7.
+- Registered **Server Xray** (`bluefalcon-xray-server`, `/opt/bluefalcon/xray`, `bf-xray`) in `catalog.json` and `hub.sh` (`bf` Option 6), shifting **Suite Settings** to Option 7.
 - Included `x-ui` service status in **Report a Bug (Diagnostics)** (`hub.sh`).
 
 ## [v9.3] - 2026-12-15

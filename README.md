@@ -5,7 +5,7 @@
 **Modular Thin Hub launcher for the BlueFalcon Linux VPS server ecosystem.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v9.6-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v9.7-007AFF?style=flat-square)
 [![Language](https://img.shields.io/badge/Written%20in-Bash-3776AB?style=flat-square&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
@@ -25,11 +25,11 @@ Each server tool lives in its own isolated repository, install path (`/opt/bluef
 | :--- | :--- | :--- | :--- | :--- |
 | **Web Panel** | [`bluefalcon-server-panel`](https://github.com/bluefalcon2270/bluefalcon-server-panel) | `/opt/bluefalcon/panel` | `bf-panel` | Unified plugin-based Web Panel with Dashboard, Logs & `+` Module Store |
 | **Server Essentials** | [`bluefalcon-server-essentials`](https://github.com/bluefalcon2270/bluefalcon-server-essentials) | `/opt/bluefalcon/essentials` | `bf-essentials` | VPS prep, updates, Docker, SSH, BBR, Fail2Ban, UFW |
-| **Server WARP** | [`bluefalcon-server-warp`](https://github.com/bluefalcon2270/bluefalcon-server-warp) | `/opt/bluefalcon/warp` | `bf-warp` | Cloudflare WARP / WARP+ routing with anti-lockout rules |
-| **Server OpenVPN** | [`bluefalcon-server-openvpn`](https://github.com/bluefalcon2270/bluefalcon-server-openvpn) | `/opt/bluefalcon/openvpn` | `bf-ovpn` | Dedicated dual-stack OpenVPN server, CLI & Web Panel |
-| **Server WireGuard** | [`bluefalcon-server-wireguard`](https://github.com/bluefalcon2270/bluefalcon-server-wireguard) | `/opt/bluefalcon/wireguard` | `bf-wg` | Dedicated dual-stack WireGuard server, QR & Web Panel |
-| **Server AmneziaWG** | [`bluefalcon-server-amneziawg`](https://github.com/bluefalcon2270/bluefalcon-server-amneziawg) | `/opt/bluefalcon/amneziawg` | `bf-awg` | Stealth AmneziaWG (AWG 3.1/2.0/1.5) anti-DPI VPN, QR & Web Panel |
-| **Server Xray** | [`bluefalcon-server-xray`](https://github.com/bluefalcon2270/bluefalcon-server-xray) | `/opt/bluefalcon/xray` | `bf-xray` | 3X-UI (MHSanaei) Xray Core manager with Reality, Hysteria2 & SSL |
+| **WARP Server** | [`bluefalcon-warp-server`](https://github.com/bluefalcon2270/bluefalcon-warp-server) | `/opt/bluefalcon/warp` | `bf-warp` | Cloudflare WARP / WARP+ routing with anti-lockout rules |
+| **OpenVPN Server** | [`bluefalcon-openvpn-server`](https://github.com/bluefalcon2270/bluefalcon-openvpn-server) | `/opt/bluefalcon/openvpn` | `bf-ovpn` | Dedicated dual-stack OpenVPN server, CLI & Web Panel |
+| **WireGuard Server** | [`bluefalcon-wireguard-server`](https://github.com/bluefalcon2270/bluefalcon-wireguard-server) | `/opt/bluefalcon/wireguard` | `bf-wg` | Dedicated dual-stack WireGuard server, QR & Web Panel |
+| **AmneziaWG Server** | [`bluefalcon-amneziawg-server`](https://github.com/bluefalcon2270/bluefalcon-amneziawg-server) | `/opt/bluefalcon/amneziawg` | `bf-awg` | Stealth AmneziaWG (AWG 3.1/2.0/1.5) anti-DPI VPN, QR & Web Panel |
+| **Xray Server** | [`bluefalcon-xray-server`](https://github.com/bluefalcon2270/bluefalcon-xray-server) | `/opt/bluefalcon/xray` | `bf-xray` | 3X-UI (MHSanaei) Xray Core manager with Reality, Hysteria2 & SSL |
 
 > All components are registered centrally in [`catalog.json`](catalog.json), which powers both the `bf` CLI Hub and the Web Panel's **`+` Add Module** store.
 

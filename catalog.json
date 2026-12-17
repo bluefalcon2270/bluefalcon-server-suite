@@ -1,90 +1,126 @@
 {
   "schema_version": 1,
-  "suite_version": "v9.5",
+  "suite_version": "v9.7",
   "github_org": "bluefalcon2270",
   "panel": {
     "id": "panel",
-    "name": "Server Panel",
+    "name": "BlueFalcon Server Panel",
     "display_name": "Web Panel",
     "repo": "bluefalcon-server-panel",
     "install_dir": "/opt/bluefalcon/panel",
     "shortcut": "bf-panel",
     "service": "bluefalcon-panel",
-    "description": "Unified plugin-based Web Panel with Dashboard, Preferences/Logs & + Module Store",
+    "description": "One clean web dashboard to monitor your VPS, install VPN servers, manage users, and view live logs — all on one port.",
     "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-panel/main/install.sh"
   },
   "modules": [
     {
       "id": "essentials",
-      "name": "Server Essentials",
+      "name": "BlueFalcon Server Essentials",
       "repo": "bluefalcon-server-essentials",
       "install_dir": "/opt/bluefalcon/essentials",
       "shortcut": "bf-essentials",
       "icon": "wrench",
       "order": 10,
       "category": "system",
-      "description": "VPS preparation & hardening: updates, Docker, SSH, BBR, Fail2Ban, UFW & swap",
+      "description": "Everything you need to prepare and secure a fresh Linux VPS. BlueFalcon lets you update packages, install Docker, manage SSH keys/passwords, add swap memory, enable BBR, and configure UFW & Fail2Ban in a few clicks.",
+      "specs": {
+        "purpose": "VPS Setup",
+        "security": "SSH / UFW",
+        "tuning": "BBR / Swap",
+        "extras": "Docker & Tools"
+      },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-essentials/main/install.sh"
     },
     {
       "id": "warp",
-      "name": "Server WARP",
-      "repo": "bluefalcon-server-warp",
+      "name": "BlueFalcon WARP Server",
+      "repo": "bluefalcon-warp-server",
       "install_dir": "/opt/bluefalcon/warp",
       "shortcut": "bf-warp",
       "icon": "cloud",
       "order": 20,
       "category": "network",
-      "description": "Cloudflare WARP & WARP+ outbound routing with anti-lockout IPv4/IPv6 policy rules",
-      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-warp/main/install.sh"
+      "description": "Cloudflare WARP routes your server's outbound internet through Cloudflare's IP so websites see a clean IP and IPv4/IPv6 sites stay accessible. BlueFalcon sets it up with smart anti-lockout rules so SSH and all your VPN tools keep working normally.",
+      "specs": {
+        "devices": "Server-Wide",
+        "speed": "Very Fast",
+        "latency": "Low",
+        "resistance": "Medium"
+      },
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-warp-server/main/install.sh"
     },
     {
       "id": "openvpn",
-      "name": "Server OpenVPN",
-      "repo": "bluefalcon-server-openvpn",
+      "name": "BlueFalcon OpenVPN Server",
+      "repo": "bluefalcon-openvpn-server",
       "install_dir": "/opt/bluefalcon/openvpn",
       "shortcut": "bf-ovpn",
       "icon": "shield",
       "order": 30,
       "category": "vpn",
-      "description": "Dedicated dual-stack OpenVPN server with Easy-RSA PKI, traffic tracking & expiry",
-      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-openvpn/main/install.sh"
+      "description": "OpenVPN is the most widely trusted VPN protocol, supported on almost every phone, PC, and router. BlueFalcon automates installation and lets you bulk-create users, set data & time limits, share .ovpn QR codes, and control per-user device limits.",
+      "specs": {
+        "devices": "All Devices",
+        "speed": "Moderate",
+        "latency": "Medium",
+        "resistance": "Low"
+      },
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-openvpn-server/main/install.sh"
     },
     {
       "id": "wireguard",
-      "name": "Server WireGuard",
-      "repo": "bluefalcon-server-wireguard",
+      "name": "BlueFalcon WireGuard Server",
+      "repo": "bluefalcon-wireguard-server",
       "install_dir": "/opt/bluefalcon/wireguard",
       "shortcut": "bf-wg",
       "icon": "zap",
       "order": 40,
       "category": "vpn",
-      "description": "Dedicated dual-stack WireGuard server with instant QR codes, pause/resume & NAT",
-      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-wireguard/main/install.sh"
+      "description": "WireGuard is a modern, lightweight VPN built for maximum speed, low ping, and great battery life. BlueFalcon sets up dual-stack IPv4/IPv6 automatically with instant scannable QR codes, bulk user creation, live traffic bars, and auto-pause limits.",
+      "specs": {
+        "devices": "All Modern",
+        "speed": "Ultra Fast",
+        "latency": "Very Low",
+        "resistance": "Low"
+      },
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-wireguard-server/main/install.sh"
     },
     {
       "id": "amneziawg",
-      "name": "Server AmneziaWG",
-      "repo": "bluefalcon-server-amneziawg",
+      "name": "BlueFalcon AmneziaWG Server",
+      "repo": "bluefalcon-amneziawg-server",
       "install_dir": "/opt/bluefalcon/amneziawg",
       "shortcut": "bf-awg",
       "icon": "lock",
       "order": 45,
       "category": "vpn",
-      "description": "Stealth AmneziaWG (AWG 3.1/2.0/1.5) anti-DPI VPN with optional I1 decoy & QR codes",
-      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-amneziawg/main/install.sh"
+      "description": "AmneziaWG is a stealth upgrade to WireGuard that disguises VPN packets to bypass deep packet inspection (DPI) firewalls in restricted countries. BlueFalcon includes AWG 3.1/2.0/1.5 modes, editable stealth parameters, optional QUIC/STUN decoys, QR codes, and user limits.",
+      "specs": {
+        "devices": "AWG / Amnezia",
+        "speed": "Very Fast",
+        "latency": "Very Low",
+        "resistance": "Very High"
+      },
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-amneziawg-server/main/install.sh"
     },
     {
       "id": "xray",
-      "name": "Server Xray",
-      "repo": "bluefalcon-server-xray",
+      "name": "BlueFalcon Xray Server",
+      "repo": "bluefalcon-xray-server",
       "install_dir": "/opt/bluefalcon/xray",
       "shortcut": "bf-xray",
       "icon": "globe",
       "order": 50,
       "category": "vpn",
-      "description": "3X-UI (MHSanaei) Xray Core manager with Multi-SNI Reality, GeoIP Flags & Domain SSL",
-      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-xray/main/install.sh"
+      "description": "Xray (VLESS + Reality) mimics normal HTTPS traffic to real websites, making it one of the hardest protocols to block in heavily restricted countries. BlueFalcon installs 3X-UI (MHSanaei) with Multi-SNI Reality inbounds, GeoIP country flags, a built-in SNI Tester, and optional domain SSL.",
+      "specs": {
+        "devices": "v2ray / Hiddify",
+        "speed": "Very Fast",
+        "latency": "Low",
+        "resistance": "Extreme"
+      },
+      "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-xray-server/main/install.sh"
     }
   ]
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## [v9.8] - 2026-12-17
+### Added
+- **Full Ecosystem README (`README.md`):** Expanded into the front-door guide for all 7 tools with an at-a-glance VPN comparison table, dedicated per-tool sections, GitHub repo links, Suite/Panel install instructions, and standalone one-line install scripts.
+- **Store Metadata (`catalog.json`):** Added `short_name`, `developer`, and `developer_url` fields for Chrome Web Store-style short card titles and verified developer badges in the Web Panel.
+### Changed
+- **Local Workspace Layout:** Updated `.agents/AGENTS.md` to reference `d:\Dev\Github\BlueFalcon\00- Project Rules\AGENTS.md` under the new `BlueFalcon\10- Server Suite\Suite` folder layout.
+
 ## [v9.7] - 2026-12-17
 ### Changed
 - **Renamed Tools & Updated Central Catalog (`catalog.json`, `hub.sh`, `README.md`):** Renamed standalone tool display names and repository URLs to `BlueFalcon WARP Server`, `BlueFalcon OpenVPN Server`, `BlueFalcon WireGuard Server`, `BlueFalcon AmneziaWG Server`, and `BlueFalcon Xray Server`, with plain-English descriptions and **Devices / Speed / Latency / Anti-Block** spec badges.

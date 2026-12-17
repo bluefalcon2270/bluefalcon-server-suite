@@ -1,11 +1,14 @@
 {
   "schema_version": 1,
-  "suite_version": "v9.7",
+  "suite_version": "v9.8",
   "github_org": "bluefalcon2270",
   "panel": {
     "id": "panel",
     "name": "BlueFalcon Server Panel",
+    "short_name": "Web Panel",
     "display_name": "Web Panel",
+    "developer": "BlueFalcon",
+    "developer_url": "https://github.com/bluefalcon2270",
     "repo": "bluefalcon-server-panel",
     "install_dir": "/opt/bluefalcon/panel",
     "shortcut": "bf-panel",
@@ -17,6 +20,9 @@
     {
       "id": "essentials",
       "name": "BlueFalcon Server Essentials",
+      "short_name": "Essentials",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-server-essentials",
       "install_dir": "/opt/bluefalcon/essentials",
       "shortcut": "bf-essentials",
@@ -35,6 +41,9 @@
     {
       "id": "warp",
       "name": "BlueFalcon WARP Server",
+      "short_name": "WARP",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-warp-server",
       "install_dir": "/opt/bluefalcon/warp",
       "shortcut": "bf-warp",
@@ -53,6 +62,9 @@
     {
       "id": "openvpn",
       "name": "BlueFalcon OpenVPN Server",
+      "short_name": "OpenVPN",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-openvpn-server",
       "install_dir": "/opt/bluefalcon/openvpn",
       "shortcut": "bf-ovpn",
@@ -71,6 +83,9 @@
     {
       "id": "wireguard",
       "name": "BlueFalcon WireGuard Server",
+      "short_name": "WireGuard",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-wireguard-server",
       "install_dir": "/opt/bluefalcon/wireguard",
       "shortcut": "bf-wg",
@@ -89,6 +104,9 @@
     {
       "id": "amneziawg",
       "name": "BlueFalcon AmneziaWG Server",
+      "short_name": "AmneziaWG",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-amneziawg-server",
       "install_dir": "/opt/bluefalcon/amneziawg",
       "shortcut": "bf-awg",
@@ -107,6 +125,9 @@
     {
       "id": "xray",
       "name": "BlueFalcon Xray Server",
+      "short_name": "Xray",
+      "developer": "BlueFalcon",
+      "developer_url": "https://github.com/bluefalcon2270",
       "repo": "bluefalcon-xray-server",
       "install_dir": "/opt/bluefalcon/xray",
       "shortcut": "bf-xray",

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Thin Hub Launcher (bf)
-# Version: v9.9
+# Version: v9.10
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -18,7 +18,7 @@ readonly BIN_BFU="/usr/local/bin/bfu"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.9"
+    BF_VERSION="v9.10"
 fi
 readonly BF_VERSION
 

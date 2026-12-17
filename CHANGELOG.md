@@ -1,5 +1,9 @@
 # Changelog
 
+## [v9.10] - 2026-12-18
+### Changed
+- **Universal 0–10 VPN Spec Scores (`catalog.json`):** Replaced text spec labels with numeric `0–10` scores (higher is always better) for `speed`, `latency`, and `resistance` across `openvpn`, `wireguard`, `amneziawg`, and `xray`.
+
 ## [v9.9] - 2026-12-18
 ### Changed
 - **Store Spec Metadata (`catalog.json`):** Removed `specs` from `essentials` and `warp` (keeping spec chips strictly for VPN tools) and removed the `devices` field from `openvpn`, `wireguard`, `amneziawg`, and `xray`.

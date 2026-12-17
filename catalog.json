@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "suite_version": "v9.9",
+  "suite_version": "v9.10",
   "github_org": "bluefalcon2270",
   "panel": {
     "id": "panel",
@@ -61,9 +61,9 @@
       "category": "vpn",
       "description": "OpenVPN is the most widely trusted VPN protocol, supported on almost every phone, PC, and router. BlueFalcon automates installation and lets you bulk-create users, set data & time limits, share .ovpn QR codes, and control per-user device limits.",
       "specs": {
-        "speed": "Moderate",
-        "latency": "Medium",
-        "resistance": "Low"
+        "speed": 6,
+        "latency": 5,
+        "resistance": 2
       },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-openvpn-server/main/install.sh"
     },
@@ -81,9 +81,9 @@
       "category": "vpn",
       "description": "WireGuard is a modern, lightweight VPN built for maximum speed, low ping, and great battery life. BlueFalcon sets up dual-stack IPv4/IPv6 automatically with instant scannable QR codes, bulk user creation, live traffic bars, and auto-pause limits.",
       "specs": {
-        "speed": "Ultra Fast",
-        "latency": "Very Low",
-        "resistance": "Low"
+        "speed": 10,
+        "latency": 10,
+        "resistance": 3
       },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-wireguard-server/main/install.sh"
     },
@@ -101,9 +101,9 @@
       "category": "vpn",
       "description": "AmneziaWG is a stealth upgrade to WireGuard that disguises VPN packets to bypass deep packet inspection (DPI) firewalls in restricted countries. BlueFalcon includes AWG 3.1/2.0/1.5 modes, editable stealth parameters, optional QUIC/STUN decoys, QR codes, and user limits.",
       "specs": {
-        "speed": "Very Fast",
-        "latency": "Very Low",
-        "resistance": "Very High"
+        "speed": 8,
+        "latency": 9,
+        "resistance": 8
       },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-amneziawg-server/main/install.sh"
     },
@@ -121,9 +121,9 @@
       "category": "vpn",
       "description": "Xray (VLESS + Reality) mimics normal HTTPS traffic to real websites, making it one of the hardest protocols to block in heavily restricted countries. BlueFalcon installs 3X-UI (MHSanaei) with Multi-SNI Reality inbounds, GeoIP country flags, a built-in SNI Tester, and optional domain SSL.",
       "specs": {
-        "speed": "Very Fast",
-        "latency": "Low",
-        "resistance": "Extreme"
+        "speed": 8,
+        "latency": 8,
+        "resistance": 10
       },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-xray-server/main/install.sh"
     }

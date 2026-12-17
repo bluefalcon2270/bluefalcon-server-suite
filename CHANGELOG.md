@@ -1,5 +1,9 @@
 # Changelog
 
+## [v9.9] - 2026-12-18
+### Changed
+- **Store Spec Metadata (`catalog.json`):** Removed `specs` from `essentials` and `warp` (keeping spec chips strictly for VPN tools) and removed the `devices` field from `openvpn`, `wireguard`, `amneziawg`, and `xray`.
+
 ## [v9.8] - 2026-12-17
 ### Added
 - **Full Ecosystem README (`README.md`):** Expanded into the front-door guide for all 7 tools with an at-a-glance VPN comparison table, dedicated per-tool sections, GitHub repo links, Suite/Panel install instructions, and standalone one-line install scripts.

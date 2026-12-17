@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "suite_version": "v9.8",
+  "suite_version": "v9.9",
   "github_org": "bluefalcon2270",
   "panel": {
     "id": "panel",
@@ -30,12 +30,6 @@
       "order": 10,
       "category": "system",
       "description": "Everything you need to prepare and secure a fresh Linux VPS. BlueFalcon lets you update packages, install Docker, manage SSH keys/passwords, add swap memory, enable BBR, and configure UFW & Fail2Ban in a few clicks.",
-      "specs": {
-        "purpose": "VPS Setup",
-        "security": "SSH / UFW",
-        "tuning": "BBR / Swap",
-        "extras": "Docker & Tools"
-      },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-essentials/main/install.sh"
     },
     {
@@ -51,12 +45,6 @@
       "order": 20,
       "category": "network",
       "description": "Cloudflare WARP routes your server's outbound internet through Cloudflare's IP so websites see a clean IP and IPv4/IPv6 sites stay accessible. BlueFalcon sets it up with smart anti-lockout rules so SSH and all your VPN tools keep working normally.",
-      "specs": {
-        "devices": "Server-Wide",
-        "speed": "Very Fast",
-        "latency": "Low",
-        "resistance": "Medium"
-      },
       "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-warp-server/main/install.sh"
     },
     {
@@ -73,7 +61,6 @@
       "category": "vpn",
       "description": "OpenVPN is the most widely trusted VPN protocol, supported on almost every phone, PC, and router. BlueFalcon automates installation and lets you bulk-create users, set data & time limits, share .ovpn QR codes, and control per-user device limits.",
       "specs": {
-        "devices": "All Devices",
         "speed": "Moderate",
         "latency": "Medium",
         "resistance": "Low"
@@ -94,7 +81,6 @@
       "category": "vpn",
       "description": "WireGuard is a modern, lightweight VPN built for maximum speed, low ping, and great battery life. BlueFalcon sets up dual-stack IPv4/IPv6 automatically with instant scannable QR codes, bulk user creation, live traffic bars, and auto-pause limits.",
       "specs": {
-        "devices": "All Modern",
         "speed": "Ultra Fast",
         "latency": "Very Low",
         "resistance": "Low"
@@ -115,7 +101,6 @@
       "category": "vpn",
       "description": "AmneziaWG is a stealth upgrade to WireGuard that disguises VPN packets to bypass deep packet inspection (DPI) firewalls in restricted countries. BlueFalcon includes AWG 3.1/2.0/1.5 modes, editable stealth parameters, optional QUIC/STUN decoys, QR codes, and user limits.",
       "specs": {
-        "devices": "AWG / Amnezia",
         "speed": "Very Fast",
         "latency": "Very Low",
         "resistance": "Very High"
@@ -136,7 +121,6 @@
       "category": "vpn",
       "description": "Xray (VLESS + Reality) mimics normal HTTPS traffic to real websites, making it one of the hardest protocols to block in heavily restricted countries. BlueFalcon installs 3X-UI (MHSanaei) with Multi-SNI Reality inbounds, GeoIP country flags, a built-in SNI Tester, and optional domain SSL.",
       "specs": {
-        "devices": "v2ray / Hiddify",
         "speed": "Very Fast",
         "latency": "Low",
         "resistance": "Extreme"

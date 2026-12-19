@@ -2,11 +2,11 @@
 
 # 🦅 BlueFalcon Server Suite
 
-**Modular Thin Hub & ecosystem for managing Linux VPS and VPN servers.**
+**Unified Web Panel, CLI Hub (`bf`), and modular ecosystem for managing Linux VPS and VPN servers.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v9.10-007AFF?style=flat-square)
-[![Language](https://img.shields.io/badge/Written%20in-Bash-3776AB?style=flat-square&logo=gnu-bash&logoColor=white)](#)
+![Version](https://img.shields.io/badge/Version-v10.0-007AFF?style=flat-square)
+[![Language](https://img.shields.io/badge/Written%20in-Python%20%26%20Bash-3776AB?style=flat-square&logo=python&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 </div>
@@ -15,15 +15,15 @@
 
 ## 📖 About
 
-**BlueFalcon Server Suite** is a lightweight, zero-dependency Bash **Thin Hub** (`bf`) for Debian & Ubuntu VPS servers. It connects a unified Web Panel and six standalone, isolated server tools — you can install everything together through the Suite, or install any single tool completely on its own.
+**BlueFalcon Server Suite** is a unified **Web Panel + CLI Hub** (`bf` / `bf-panel`) for Debian & Ubuntu VPS servers. One install gives you a modern responsive Web Panel (dashboard telemetry, security guard, 2FA, one-click backups, Telegram alerts, live terminal, and **+ Add Tools** store) plus a fast terminal hub connecting six isolated standalone server tools.
 
-- **Fully Isolated:** Each tool has its own GitHub repository, install directory (`/opt/bluefalcon/<tool>`), and SQLite database — zero cross-module breakage.
-- **One Web Panel, One Port:** When **BlueFalcon Server Panel** is installed, every tool automatically plugs in with its own tab, live logs, and unified UI.
-- **Use Together or Standalone:** Uninstalling the Suite hub never removes your installed tools.
+- **One Repo, One Install:** Installs both the Web Panel (`bluefalcon-panel.service`) and CLI Hub (`bf` / `bf-panel`) under `/opt/bluefalcon/suite`.
+- **Fully Isolated Tools:** Each server tool has its own GitHub repository, install directory (`/opt/bluefalcon/<tool>`), and SQLite database — zero cross-module breakage.
+- **Zero-Data-Loss Migration:** Automatically migrates settings, databases, and SSL certificates from older standalone `/opt/bluefalcon/panel` installs.
 
 <br>
 
-## 🚀 Quick Install (Full Suite Hub)
+## 🚀 Quick Install
 
 SSH into your Debian/Ubuntu VPS as `root` (or with `sudo`) and run:
 
@@ -31,14 +31,15 @@ SSH into your Debian/Ubuntu VPS as `root` (or with `sudo`) and run:
 bash <(curl -Ls https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-suite/main/install.sh)
 ```
 
-Then open the hub anytime with:
+Manage anytime from the terminal:
 
 ```bash
-bf            # Open the interactive Thin Hub menu
-bf status     # Show installation status of all standalone tools
-bf update     # Update the Server Suite Hub
-bf version    # Print installed Hub version
-bf help       # Display usage help
+bf                  # Open the interactive Server Suite menu
+bf-panel            # Open the Web Panel CLI (status, port, password, security recovery)
+bf-panel url        # Print your Web Panel URL (including secret path if enabled)
+bf status           # Show installation status of all standalone tools
+bf update           # Update Server Suite & Web Panel
+bf version          # Print installed Suite version
 ```
 
 *(Legacy alias `bfu` is also symlinked for backward compatibility.)*
@@ -51,18 +52,18 @@ bf help       # Display usage help
 
 | Tool | Repository | Install Path | CLI | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| **Web Panel** | [`bluefalcon-server-panel`](https://github.com/bluefalcon2270/bluefalcon-server-panel) | `/opt/bluefalcon/panel` | `bf-panel` | Unified Web Dashboard, live resource/network graphs, Logs & **Add Tools** store |
+| **Server Suite & Web Panel** | [`bluefalcon-server-suite`](https://github.com/bluefalcon2270/bluefalcon-server-suite) | `/opt/bluefalcon/suite` | `bf`, `bf-panel` | Built-in Web Dashboard, live resource/network graphs, Security/2FA, Backups, Telegram Alerts, Logs & **Add Tools** store |
 | **Essentials** | [`bluefalcon-server-essentials`](https://github.com/bluefalcon2270/bluefalcon-server-essentials) | `/opt/bluefalcon/essentials` | `bf-essentials` | System updates, Docker & packages, SSH settings, Swap, BBR, UFW & Fail2Ban |
 
 ### Network & VPN Servers (Comparison)
 
-| Tool | Repository | CLI | Devices | Speed | Latency | Anti-Block |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **WARP** | [`bluefalcon-warp-server`](https://github.com/bluefalcon2270/bluefalcon-warp-server) | `bf-warp` | Server-Wide | Very Fast | Low | Medium |
-| **OpenVPN** | [`bluefalcon-openvpn-server`](https://github.com/bluefalcon2270/bluefalcon-openvpn-server) | `bf-ovpn` | All Devices | Moderate | Medium | Low |
-| **WireGuard** | [`bluefalcon-wireguard-server`](https://github.com/bluefalcon2270/bluefalcon-wireguard-server) | `bf-wg` | All Modern | Ultra Fast | Very Low | Low |
-| **AmneziaWG** | [`bluefalcon-amneziawg-server`](https://github.com/bluefalcon2270/bluefalcon-amneziawg-server) | `bf-awg` | AWG / Amnezia | Very Fast | Very Low | Very High |
-| **Xray** | [`bluefalcon-xray-server`](https://github.com/bluefalcon2270/bluefalcon-xray-server) | `bf-xray` | v2ray / Hiddify | Very Fast | Low | Extreme |
+| Tool | Repository | CLI | Speed | Latency | Anti-Block |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **WARP** | [`bluefalcon-warp-server`](https://github.com/bluefalcon2270/bluefalcon-warp-server) | `bf-warp` | — | — | — |
+| **OpenVPN** | [`bluefalcon-openvpn-server`](https://github.com/bluefalcon2270/bluefalcon-openvpn-server) | `bf-ovpn` | Good (6/10) | Good (5/10) | Bad (2/10) |
+| **WireGuard** | [`bluefalcon-wireguard-server`](https://github.com/bluefalcon2270/bluefalcon-wireguard-server) | `bf-wg` | Great (10/10) | Great (10/10) | Bad (3/10) |
+| **AmneziaWG** | [`bluefalcon-amneziawg-server`](https://github.com/bluefalcon2270/bluefalcon-amneziawg-server) | `bf-awg` | So Good (8/10) | Great (9/10) | So Good (8/10) |
+| **Xray** | [`bluefalcon-xray-server`](https://github.com/bluefalcon2270/bluefalcon-xray-server) | `bf-xray` | So Good (8/10) | So Good (8/10) | Great (10/10) |
 
 > All tools are registered in [`catalog.json`](catalog.json), which powers both `bf` and the Web Panel's **Add Tools** store.
 
@@ -70,23 +71,11 @@ bf help       # Display usage help
 
 ## 🧩 Tools & Installation Guide
 
-Every tool below can be installed **from the Suite (`bf`)**, **from the Web Panel (`+ Add Tools`)**, or **standalone** using its one-line script.
+Every standalone tool below can be installed **from the Web Panel (`+ Add Tools`)**, **from the Suite CLI (`bf`)**, or **standalone** using its one-line script.
 
 ---
 
-### 1. BlueFalcon Server Panel
-- **Repository:** [github.com/bluefalcon2270/bluefalcon-server-panel](https://github.com/bluefalcon2270/bluefalcon-server-panel)
-- **What it does:** A single, responsive web dashboard (desktop & mobile, light/dark mode) on one port with real-time CPU/RAM/Disk/Network graphs, fault-isolated plugin auto-discovery, live deployment terminal, Preferences, Domain HTTPS (SSL), and a built-in **Add Tools** store.
-- **Install via Suite:** Run `bf` → select **Web Panel**.
-- **Standalone install:**
-  ```bash
-  bash <(curl -Ls https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-panel/main/install.sh)
-  ```
-- **CLI command:** `bf-panel` &nbsp;|&nbsp; **Install path:** `/opt/bluefalcon/panel`
-
----
-
-### 2. BlueFalcon Server Essentials
+### 1. BlueFalcon Server Essentials
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-server-essentials](https://github.com/bluefalcon2270/bluefalcon-server-essentials)
 - **What it does:** Everything needed to prepare and harden a fresh Linux VPS — system update/upgrade & selectable package installer (including Docker), SSH port/password/key login toggles (cloud-init safe with anti-lockout guard), Swap file slider, TCP BBR, UFW firewall, and Fail2Ban.
 - **Install via Suite / Panel:** `bf` → **Essentials**, or Web Panel → **Add Tools** → **Essentials**.
@@ -98,7 +87,7 @@ Every tool below can be installed **from the Suite (`bf`)**, **from the Web Pane
 
 ---
 
-### 3. BlueFalcon WARP Server
+### 2. BlueFalcon WARP Server
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-warp-server](https://github.com/bluefalcon2270/bluefalcon-warp-server)
 - **What it does:** Routes your server's outbound internet through Cloudflare WARP / WARP+ (IPv4 & IPv6) so websites see a clean IP. Includes smart policy routing so SSH, the Web Panel, and all incoming VPN server connections stay reachable.
 - **Install via Suite / Panel:** `bf` → **WARP Server**, or Web Panel → **Add Tools** → **WARP**.
@@ -110,7 +99,7 @@ Every tool below can be installed **from the Suite (`bf`)**, **from the Web Pane
 
 ---
 
-### 4. BlueFalcon OpenVPN Server
+### 3. BlueFalcon OpenVPN Server
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-openvpn-server](https://github.com/bluefalcon2270/bluefalcon-openvpn-server)
 - **What it does:** OpenVPN is the most widely trusted VPN protocol, supported on almost every phone, PC, and router. BlueFalcon automates Easy-RSA PKI setup with dual-stack IPv4/IPv6, random free port selection, bulk user creation, per-user data/time/device limits, bulk actions, and a Config Manager with Download QR codes & `.ovpn` downloads.
 - **Install via Suite / Panel:** `bf` → **OpenVPN Server**, or Web Panel → **Add Tools** → **OpenVPN**.
@@ -122,7 +111,7 @@ Every tool below can be installed **from the Suite (`bf`)**, **from the Web Pane
 
 ---
 
-### 5. BlueFalcon WireGuard Server
+### 4. BlueFalcon WireGuard Server
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-wireguard-server](https://github.com/bluefalcon2270/bluefalcon-wireguard-server)
 - **What it does:** WireGuard is a modern, lightweight VPN built for maximum speed, very low latency, and great battery life. BlueFalcon configures dual-stack IPv4/IPv6 (`wg0`), WARP-compatible routing, bulk user creation, live traffic/speed tracking, data & expiry limits, bulk actions, and App QR + Download QR codes.
 - **Install via Suite / Panel:** `bf` → **WireGuard Server**, or Web Panel → **Add Tools** → **WireGuard**.
@@ -134,7 +123,7 @@ Every tool below can be installed **from the Suite (`bf`)**, **from the Web Pane
 
 ---
 
-### 6. BlueFalcon AmneziaWG Server
+### 5. BlueFalcon AmneziaWG Server
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-amneziawg-server](https://github.com/bluefalcon2270/bluefalcon-amneziawg-server)
 - **What it does:** AmneziaWG is a stealth upgrade to WireGuard that obfuscates VPN packets to bypass deep packet inspection (DPI) firewalls in restricted countries. Supports **AWG 3.1 (Max Stealth)**, **AWG 2.0**, and **AWG 1.5 (Universal)**, editable & spec-validated stealth parameters (`Jc`, `Jmin`, `Jmax`, `S1–S4`, `H1–H4`, `HeaderProtectionKey`, `RandomTrailers`, `DisableCookies`), optional client-side QUIC/STUN `I1` decoys, bulk users, limits, and QR codes.
 - **Install via Suite / Panel:** `bf` → **AmneziaWG Server**, or Web Panel → **Add Tools** → **AmneziaWG**.
@@ -146,7 +135,7 @@ Every tool below can be installed **from the Suite (`bf`)**, **from the Web Pane
 
 ---
 
-### 7. BlueFalcon Xray Server
+### 6. BlueFalcon Xray Server
 - **Repository:** [github.com/bluefalcon2270/bluefalcon-xray-server](https://github.com/bluefalcon2270/bluefalcon-xray-server)
 - **What it does:** Xray (VLESS + Reality) mimics normal HTTPS traffic to real websites, making it one of the hardest protocols to block in heavily restricted countries. BlueFalcon installs **3X-UI (MHSanaei)** with automated Multi-SNI Reality inbounds, GeoIP country flags, a built-in zero-install browser **SNI Tester**, bulk clients, and optional domain SSL.
 - **Install via Suite / Panel:** `bf` → **Xray Server**, or Web Panel → **Add Tools** → **Xray**.

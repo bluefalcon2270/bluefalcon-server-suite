@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "suite_version": "v9.10",
+  "suite_version": "v10.0",
   "github_org": "bluefalcon2270",
   "panel": {
     "id": "panel",
-    "name": "BlueFalcon Server Panel",
+    "name": "BlueFalcon Server Suite",
     "short_name": "Web Panel",
     "display_name": "Web Panel",
     "developer": "BlueFalcon",
     "developer_url": "https://github.com/bluefalcon2270",
-    "repo": "bluefalcon-server-panel",
-    "install_dir": "/opt/bluefalcon/panel",
+    "repo": "bluefalcon-server-suite",
+    "install_dir": "/opt/bluefalcon/suite",
     "shortcut": "bf-panel",
     "service": "bluefalcon-panel",
     "description": "One clean web dashboard to monitor your VPS, install VPN servers, manage users, and view live logs — all on one port.",
-    "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-panel/main/install.sh"
+    "installer_url": "https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-server-suite/main/install.sh"
   },
   "modules": [
     {

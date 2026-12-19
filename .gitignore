@@ -1,12 +1,12 @@
-# Logs & Temporary Files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
 *.log
 *.tmp
-
-# OS specific
+data/*.db
 .DS_Store
 Thumbs.db
-
-# IDEs & Local Environments
 .vscode/
 .idea/
-.venv/

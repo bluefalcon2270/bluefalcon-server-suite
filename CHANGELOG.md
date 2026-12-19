@@ -1,5 +1,12 @@
 # Changelog
 
+## [v10.0] - 2026-12-19
+### Added
+- **Unified Server Suite + Web Panel (`app/`, `wsgi.py`, `cli.sh`, `requirements.txt`, `uninstall.sh`, `tests/`):** Merged **BlueFalcon Server Panel** (formerly `bluefalcon-server-panel`, up through `v1.52`) directly into **BlueFalcon Server Suite** so one repository and one installer deliver both the Web Panel (Dashboard, Security/2FA, Backups, Telegram Alerts, Add Tools Store, shared VPN UI macros) and the `bf` CLI Hub.
+- **Zero-Data-Loss Legacy Panel Migration (`install.sh`):** Automatically migrates existing `/opt/bluefalcon/panel/data/` and `certs/` into `/opt/bluefalcon/suite/` and maintains a `/opt/bluefalcon/panel -> /opt/bluefalcon/suite` compatibility symlink so existing VPS installs and tools keep working seamlessly.
+### Changed
+- **Unified Installer, Hub & Self-Update (`install.sh`, `hub.sh`, `cli.sh`, `app/config.py`, `catalog.json`):** Pointed Web Panel self-update URLs (`VERSION` and `install.sh`) and `catalog.json` to `bluefalcon-server-suite`, made `bf` Option 1 launch the built-in `cli.sh` directly, and kept both `bf` and `bf-panel` shortcuts active.
+
 ## [v9.10] - 2026-12-18
 ### Changed
 - **Universal 0–10 VPN Spec Scores (`catalog.json`):** Replaced text spec labels with numeric `0–10` scores (higher is always better) for `speed`, `latency`, and `resistance` across `openvpn`, `wireguard`, `amneziawg`, and `xray`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# BlueFalcon Server Suite — Thin Hub Launcher (bf)
-# Version: v9.10
+# BlueFalcon Server Suite — Hub Launcher (bf)
+# Version: v10.0
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -14,11 +14,13 @@ readonly HUB_INSTALL_DIR="/opt/bluefalcon/suite"
 readonly GITHUB_ORG="bluefalcon2270"
 readonly BIN_BF="/usr/local/bin/bf"
 readonly BIN_BFU="/usr/local/bin/bfu"
+readonly BIN_PANEL="/usr/local/bin/bf-panel"
+readonly PANEL_SERVICE="bluefalcon-panel"
 
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v9.10"
+    BF_VERSION="v10.0"
 fi
 readonly BF_VERSION
 
@@ -32,10 +34,9 @@ readonly DIM='\033[2m'
 readonly BOLD='\033[1m'
 readonly NC='\033[0m'
 
-# --- Component Registry (Rule 9) ---
+# --- Standalone Tool Registry (Web Panel is built into Server Suite) ---
 # Format: "Display Name|repo_slug|install_dir|shortcut"
 readonly -a COMPONENTS=(
-    "Web Panel|bluefalcon-server-panel|/opt/bluefalcon/panel|bf-panel"
     "Server Essentials|bluefalcon-server-essentials|/opt/bluefalcon/essentials|bf-essentials"
     "WARP Server|bluefalcon-warp-server|/opt/bluefalcon/warp|bf-warp"
     "OpenVPN Server|bluefalcon-openvpn-server|/opt/bluefalcon/openvpn|bf-ovpn"
@@ -154,24 +155,51 @@ open_or_install_component() {
     fi
 }
 
+# --- Built-in Web Panel Manager (cli.sh) ---
+open_web_panel_cli() {
+    local panel_cli="${SCRIPT_DIR}/cli.sh"
+    if [[ -x "${panel_cli}" ]]; then
+        if has_tty; then
+            "${panel_cli}" </dev/tty
+        else
+            "${panel_cli}"
+        fi
+        restore_tty
+    elif command -v "${BIN_PANEL}" >/dev/null 2>&1; then
+        if has_tty; then
+            "${BIN_PANEL}" </dev/tty
+        else
+            "${BIN_PANEL}"
+        fi
+        restore_tty
+    else
+        echo -e "\n${RED}[✖] Web Panel CLI not found. Re-run Server Suite installer.${NC}"
+        pause_prompt
+    fi
+}
+
 # --- Update Helpers (Suite Settings -> Update Components) ---
 update_suite_silent() {
-    echo -ne "  [*] Updating Server Suite...       "
-    if [[ -d "${HUB_INSTALL_DIR}/.git" ]]; then
-        if git -C "${HUB_INSTALL_DIR}" fetch --all --prune >/dev/null 2>&1 && \
-           git -C "${HUB_INSTALL_DIR}" reset --hard origin/main >/dev/null 2>&1; then
-            chmod +x "${HUB_INSTALL_DIR}/hub.sh" "${HUB_INSTALL_DIR}/install.sh"
-            [[ -f "${HUB_INSTALL_DIR}/setup.sh" ]] && chmod +x "${HUB_INSTALL_DIR}/setup.sh"
-            ln -sf "${HUB_INSTALL_DIR}/hub.sh" "${BIN_BF}"
-            ln -sf "${HUB_INSTALL_DIR}/hub.sh" "${BIN_BFU}"
+    echo -e "  ${CYAN}[*]${NC} Updating ${BOLD}Server Suite & Web Panel${NC}..."
+    local url="https://raw.githubusercontent.com/${GITHUB_ORG}/bluefalcon-server-suite/main/install.sh"
+    local tmp_script
+    tmp_script="$(mktemp /tmp/bf-suite-upd-XXXXXX.sh)"
+    if curl -fsSL --max-time 30 "${url}" -o "${tmp_script}"; then
+        chmod +x "${tmp_script}"
+        BF_NO_LAUNCH=1 BF_NON_INTERACTIVE=1 bash "${tmp_script}"
+        local rc=$?
+        rm -f "${tmp_script}"
+        if [[ ${rc} -eq 0 ]]; then
             local nv
             nv="$(get_version "${HUB_INSTALL_DIR}")"
-            echo -e "${GREEN}[✔] (${nv})${NC}"
+            echo -e "  ${GREEN}[✔]${NC} Server Suite updated (${nv})."
             SUITE_UPDATED=1
             return 0
         fi
+    else
+        rm -f "${tmp_script}"
     fi
-    echo -e "${RED}[✖] Failed${NC}"
+    echo -e "  ${RED}[✖]${NC} Server Suite update failed."
     return 1
 }
 
@@ -259,7 +287,6 @@ menu_update_components() {
                     5) any_valid=1; update_single_component "${COMPONENTS[3]}" ;;
                     6) any_valid=1; update_single_component "${COMPONENTS[4]}" ;;
                     7) any_valid=1; update_single_component "${COMPONENTS[5]}" ;;
-                    8) any_valid=1; update_single_component "${COMPONENTS[6]}" ;;
                     *)
                         echo -e "  ${YELLOW}[!] Ignored invalid selection: '${item}'${NC}"
                         ;;
@@ -283,31 +310,17 @@ menu_update_components() {
 }
 
 menu_uninstall_suite() {
-    clear
-    echo -e "${BOLD_BLUE}==================================================${NC}"
-    echo -e "${BOLD_BLUE}          Uninstall Server Suite (${BF_VERSION})          ${NC}"
-    echo -e "${BOLD_BLUE}==================================================${NC}"
-    echo ""
-    echo -e "  Removes : ${HUB_INSTALL_DIR}, bf, bfu"
-    echo -e "  Keeps   : All installed standalone tools"
-    echo ""
-
-    local confirm=""
-    read_tty "Uninstall BlueFalcon Server Suite? [y/N]: " confirm
-    case "${confirm}" in
-        [Yy]|[Yy][Ee][Ss])
-            [[ -L "${BIN_BF}" ]] && rm -f "${BIN_BF}"
-            if [[ -L "${BIN_BFU}" && "$(readlink -f "${BIN_BFU}")" == "${HUB_INSTALL_DIR}/"* ]]; then
-                rm -f "${BIN_BFU}"
-            fi
-            rm -rf "${HUB_INSTALL_DIR}"
-            echo -e "\n${GREEN}[✔] BlueFalcon Server Suite uninstalled.${NC}\n"
-            exit 0
-            ;;
-        *)
-            return 0
-            ;;
-    esac
+    if [[ -x "${HUB_INSTALL_DIR}/uninstall.sh" ]]; then
+        if has_tty; then
+            bash "${HUB_INSTALL_DIR}/uninstall.sh" </dev/tty
+        else
+            bash "${HUB_INSTALL_DIR}/uninstall.sh"
+        fi
+        [[ ! -d "${HUB_INSTALL_DIR}" ]] && exit 0
+        return 0
+    fi
+    echo -e "\n${RED}[✖] Uninstaller not found.${NC}"
+    pause_prompt
 }
 
 menu_report_bug() {
@@ -400,7 +413,12 @@ menu_suite_settings() {
 
 # --- Main Menu & Status ---
 print_status_lines() {
-    local idx=1
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet "${PANEL_SERVICE}" 2>/dev/null; then
+        printf "  ${CYAN}1.${NC} %-21s ${GREEN}[Running]${NC}\n" "Web Panel"
+    else
+        printf "  ${CYAN}1.${NC} %-21s ${YELLOW}[Stopped]${NC}\n" "Web Panel"
+    fi
+    local idx=2
     for entry in "${COMPONENTS[@]}"; do
         parse_component "${entry}"
         if is_installed "${COMP_DIR}" "${COMP_CMD}"; then
@@ -479,13 +497,13 @@ main() {
         read_tty "Select option [0-8]: " choice
 
         case "${choice}" in
-            1) open_or_install_component "${COMPONENTS[0]}" ;;
-            2) open_or_install_component "${COMPONENTS[1]}" ;;
-            3) open_or_install_component "${COMPONENTS[2]}" ;;
-            4) open_or_install_component "${COMPONENTS[3]}" ;;
-            5) open_or_install_component "${COMPONENTS[4]}" ;;
-            6) open_or_install_component "${COMPONENTS[5]}" ;;
-            7) open_or_install_component "${COMPONENTS[6]}" ;;
+            1) open_web_panel_cli ;;
+            2) open_or_install_component "${COMPONENTS[0]}" ;;
+            3) open_or_install_component "${COMPONENTS[1]}" ;;
+            4) open_or_install_component "${COMPONENTS[2]}" ;;
+            5) open_or_install_component "${COMPONENTS[3]}" ;;
+            6) open_or_install_component "${COMPONENTS[4]}" ;;
+            7) open_or_install_component "${COMPONENTS[5]}" ;;
             8) menu_suite_settings ;;
             0)
                 echo -e "\nBye! Run '${CYAN}bf${NC}' anytime.\n"

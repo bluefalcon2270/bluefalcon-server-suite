@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Unified Installer (CLI Hub + Web Panel Core)
-# Version: v10.0
+# Version: v10.1
 # Install Path: /opt/bluefalcon/suite (compat symlink: /opt/bluefalcon/panel)
 # Global Shortcuts: bf (hub), bf-panel (web panel CLI), bfu (legacy alias)
 # Systemd Service: bluefalcon-panel
@@ -19,7 +19,7 @@ readonly BIN_PANEL="/usr/local/bin/bf-panel"
 readonly SERVICE_NAME="bluefalcon-panel"
 readonly SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 readonly DEFAULT_PORT="2020"
-readonly FALLBACK_VERSION="v10.0"
+readonly FALLBACK_VERSION="v10.1"
 
 # --- Colors ---
 readonly GREEN='\033[0;32m'
@@ -95,7 +95,7 @@ install_system_deps() {
     command -v git >/dev/null 2>&1 || missing+=("git")
     command -v curl >/dev/null 2>&1 || missing+=("curl")
     command -v python3 >/dev/null 2>&1 || missing+=("python3")
-    python3 -m venv --help >/dev/null 2>&1 || missing+=("python3-venv")
+    python3 -c "import ensurepip, venv" >/dev/null 2>&1 || missing+=("python3-venv")
     python3 -m pip --version >/dev/null 2>&1 || missing+=("python3-pip")
     command -v qrencode >/dev/null 2>&1 || missing+=("qrencode")
 
@@ -119,12 +119,12 @@ sync_repo() {
     else
         [[ -d "${INSTALL_DIR}" ]] && rm -rf "${INSTALL_DIR}"
         echo -e "${CYAN}[*]${NC} Cloning BlueFalcon Server Suite into ${INSTALL_DIR}..."
-        git clone "${SUITE_REPO}" "${INSTALL_DIR}"
+        git clone --depth 1 "${SUITE_REPO}" "${INSTALL_DIR}"
     fi
 }
 
 migrate_legacy_panel() {
-    # Seamlessly migrate data/certs from legacy standalone /opt/bluefalcon/panel installs (v1.x -> v10.0)
+    # Seamlessly migrate data/certs from legacy standalone /opt/bluefalcon/panel installs (v1.x -> v10.1)
     if [[ -d "${LEGACY_PANEL_DIR}" && ! -L "${LEGACY_PANEL_DIR}" ]]; then
         echo -e "${CYAN}[*]${NC} Migrating existing Web Panel database & certificates into ${INSTALL_DIR}..."
         if [[ "${BF_FROM_PANEL:-0}" != "1" ]] && command -v systemctl >/dev/null 2>&1; then
@@ -150,8 +150,21 @@ setup_venv() {
     if [[ ! -x "${INSTALL_DIR}/.venv/bin/python" ]]; then
         rm -rf "${INSTALL_DIR}/.venv"
         if ! python3 -m venv "${INSTALL_DIR}/.venv"; then
-            echo -e "${RED}[✖] Failed to create virtualenv at ${INSTALL_DIR}/.venv.${NC}"
-            exit 1
+            local py_ver
+            py_ver="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null || true)"
+            echo -e "${YELLOW}[!]${NC} Installing python3-venv (${py_ver:+python${py_ver}-venv })and retrying..."
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -y
+            if [[ -n "${py_ver}" ]]; then
+                apt-get install -y python3-venv "python${py_ver}-venv" || apt-get install -y python3-venv
+            else
+                apt-get install -y python3-venv
+            fi
+            rm -rf "${INSTALL_DIR}/.venv"
+            if ! python3 -m venv "${INSTALL_DIR}/.venv"; then
+                echo -e "${RED}[✖] Failed to create virtualenv at ${INSTALL_DIR}/.venv.${NC}"
+                exit 1
+            fi
         fi
     fi
     "${INSTALL_DIR}/.venv/bin/pip" install --quiet --upgrade pip

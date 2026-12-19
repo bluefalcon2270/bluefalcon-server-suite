@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Uninstaller (Hub + Web Panel)
-# Version: v10.0
+# Version: v10.1
 # ==============================================================================
 
 set -uo pipefail
@@ -19,7 +19,7 @@ readonly RED='\033[0;31m'
 readonly BOLD_BLUE='\033[1;34m'
 readonly NC='\033[0m'
 
-SUITE_VERSION="v10.0"
+SUITE_VERSION="v10.1"
 [[ -f "${INSTALL_DIR}/VERSION" ]] && SUITE_VERSION="$(tr -d '[:space:]' < "${INSTALL_DIR}/VERSION")"
 
 has_tty() {

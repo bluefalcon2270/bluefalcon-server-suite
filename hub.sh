@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Hub Launcher (bf)
-# Version: v10.0
+# Version: v10.1
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf (legacy alias: bfu)
 # ==============================================================================
@@ -20,7 +20,7 @@ readonly PANEL_SERVICE="bluefalcon-panel"
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     BF_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    BF_VERSION="v10.0"
+    BF_VERSION="v10.1"
 fi
 readonly BF_VERSION
 

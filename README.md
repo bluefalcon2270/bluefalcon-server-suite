@@ -5,7 +5,7 @@
 **Unified Web Panel, CLI Hub (`bf`), and modular ecosystem for managing Linux VPS and VPN servers.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v10.0-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v10.1-007AFF?style=flat-square)
 [![Language](https://img.shields.io/badge/Written%20in-Python%20%26%20Bash-3776AB?style=flat-square&logo=python&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 

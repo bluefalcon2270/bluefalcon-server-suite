@@ -1,5 +1,11 @@
 # Changelog
 
+## [v10.1] - 2026-12-19
+### Fixed
+- **Debian/Ubuntu `python3-venv` Detection (`install.sh`):** Checked `python3 -c "import ensurepip, venv"` instead of `python3 -m venv --help` (which returned exit code 0 even when `ensurepip` was missing on fresh Debian 12 VPSs), and added an automatic retry that installs `python3-venv` / `python3.X-venv` if venv creation fails.
+### Changed
+- **Faster Fresh Clone (`install.sh`):** Used `git clone --depth 1` on fresh installs so downloading `bluefalcon-server-suite` takes ~1–2 MB instead of fetching full legacy git history.
+
 ## [v10.0] - 2026-12-19
 ### Added
 - **Unified Server Suite + Web Panel (`app/`, `wsgi.py`, `cli.sh`, `requirements.txt`, `uninstall.sh`, `tests/`):** Merged **BlueFalcon Server Panel** (formerly `bluefalcon-server-panel`, up through `v1.52`) directly into **BlueFalcon Server Suite** so one repository and one installer deliver both the Web Panel (Dashboard, Security/2FA, Backups, Telegram Alerts, Add Tools Store, shared VPN UI macros) and the `bf` CLI Hub.

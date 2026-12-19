@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # BlueFalcon Server Suite — Web Panel CLI Manager (bf-panel)
-# Version: v10.0
+# Version: v10.1
 # Install Path: /opt/bluefalcon/suite
 # Global Shortcut: bf-panel
 # ==============================================================================
@@ -18,7 +18,7 @@ readonly PANEL_VERSION_URL="https://raw.githubusercontent.com/bluefalcon2270/blu
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     PANEL_VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
-    PANEL_VERSION="v10.0"
+    PANEL_VERSION="v10.1"
 fi
 readonly PANEL_VERSION
 
